@@ -1,3 +1,4 @@
+
 name: Build SIYA Android APK
 
 on:
@@ -25,12 +26,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract Android project
+        run: |
+          unzip -q SIYA_Daily_Report_Mobile_GitHub_Build_v2.zip -d project
+          ls -la project
+
       - name: Build APK
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon -p project :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SIYA-Daily-Report-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-          
+          path: project/app/build/outputs/apk/debug/app-debug.apk
